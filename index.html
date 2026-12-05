@@ -9,7 +9,7 @@
 
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
-      button, a.pill, .rail a { transition: background .15s ease, color .15s ease, border-color .15s ease, transform .15s ease, opacity .15s ease, filter .15s ease, box-shadow .15s ease; }
+      button, a.pill, .rail a { transition: background .15s ease, color .15s ease, border-color .15s ease, transform .15s ease, opacity .15s ease, filter .15s ease; }
       button:focus-visible, a:focus-visible, [role="button"]:focus-visible, select:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
 
       :root {
@@ -22,6 +22,7 @@
         --soft-2: #ececec;
         --shadow: 0 2px 14px rgba(0, 0, 0, .09);
         --shadow-lg: 0 6px 24px rgba(0, 0, 0, .12);
+        --btn05-layer: #d9d9d9;
       }
 
       * { box-sizing: border-box; }
@@ -61,16 +62,34 @@
       }
       .rail-sub { text-align: center; font-size: .75rem; letter-spacing: .34em; color: var(--muted); margin: 6px 0 26px; font-weight: 600; }
       .rail a {
+        position: relative; isolation: isolate;
         display: flex; align-items: center; justify-content: space-between; min-height: 44px;
-        background: #fff; border: 1px solid var(--line); border-radius: 8px;
+        background: #fff; border: 1.5px solid var(--black); border-radius: 0;
         padding: 13px 16px; margin-bottom: 14px;
         color: var(--ink); text-decoration: none;
         font-family: "Helvetica Neue", "Hiragino Sans", sans-serif;
         font-size: .86rem; font-weight: 600; letter-spacing: .08em;
         transition: transform .15s;
       }
+      /* BUTTON 05: the gray layer is a full button-size face over the white
+         face, shifted 5px down-right; only the top-left sliver stays white
+         and the layer protrudes 5px at the bottom/right. The border is
+         redrawn on top via .btn-frame so it stays above the layer. */
+      .rail a::before {
+        content: ""; position: absolute; inset: -1.5px; z-index: 0;
+        background: var(--btn05-layer);
+        transform: translate(5px, 5px);
+        transition: transform .15s ease-out; pointer-events: none;
+      }
+      .rail a .btn-frame {
+        position: absolute; inset: -1.5px; z-index: 2;
+        border: 1.5px solid var(--black); pointer-events: none;
+      }
+      .rail a .btn-label { position: relative; z-index: 1; }
+      .rail a:active::before { transform: translate(1px, 1px); }
       .rail a:hover { transform: translateY(-2px); }
-      .rail a .chev { font-weight: 400; color: var(--muted); }
+      .rail a .chev { position: relative; z-index: 1; font-weight: 400; color: var(--muted); display: inline-block; transition: transform .18s ease; }
+      .rail a:hover .chev { transform: translateX(4px); }
       .rail-note { font-size: .75rem; color: var(--muted); text-align: center; margin-top: 4px; }
 
       .wrap { max-width: 620px; margin: 0 auto; padding: 0 22px 0; }
@@ -117,15 +136,33 @@
       .hero-lede strong { font-weight: 700; }
       .hero-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 14px; }
       .pill {
-        display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 44px;
-        border-radius: 0; padding: 14px 34px; font-size: .95rem; font-weight: 700;
+        position: relative; isolation: isolate;
+        display: inline-flex; align-items: center; justify-content: space-between; gap: 2.4rem; min-height: 44px;
+        border-radius: 0; padding: 14px 18px 14px 26px; font-size: .95rem; font-weight: 700;
         cursor: pointer; text-decoration: none; font-family: inherit; line-height: 1.4;
         transition: opacity .15s, transform .12s, background .15s, color .15s;
       }
-      .pill:active { transform: translateY(1px); }
-      .pill-black { background: var(--black); color: #fff; border: 1px solid var(--black); }
+      /* BUTTON 05: the gray layer is a full button-size face over the button
+         face, shifted 5px down-right; only the top-left sliver stays white
+         and the layer protrudes 5px at the bottom/right. The border is
+         redrawn on top via .btn-frame so it stays above the layer. */
+      .pill::before {
+        content: ""; position: absolute; inset: -1.5px; z-index: 0;
+        background: var(--btn05-layer);
+        transform: translate(5px, 5px);
+        transition: transform .15s ease-out; pointer-events: none;
+      }
+      .pill .btn-frame {
+        position: absolute; inset: -1.5px; z-index: 2;
+        border: 1.5px solid var(--black); pointer-events: none;
+      }
+      .pill .btn-label { position: relative; z-index: 1; }
+      .pill::after { content: "→"; position: relative; z-index: 1; font-weight: 400; line-height: 1; transition: transform .18s ease; }
+      .pill:hover::after { transform: translateX(5px); }
+      .pill:active::before { transform: translate(1px, 1px); }
+      .pill-black { background: var(--black); color: #fff; border: 1.5px solid var(--black); }
       .pill-black:hover { opacity: .85; }
-      .pill-white { background: #fff; color: var(--black); border: 1px solid var(--black); }
+      .pill-white { background: #fff; color: var(--black); border: 1.5px solid var(--black); }
       .pill-white:hover { background: var(--soft); }
       .pill.big { width: 100%; padding: 17px 30px; font-size: 1.02rem; }
 
@@ -250,19 +287,39 @@
       .timer-status .now-line { font-weight: 700; font-size: 1.05rem; }
       .timer-status .next-line { color: rgba(255, 255, 255, .86); font-size: .92rem; }
 
-      .timer-btns { display: flex; gap: 10px; margin-top: 2px; }
+      .timer-btns { display: flex; gap: 12px; margin-top: 6px; }
       .timer-btns button {
-        flex: 1; border: none; border-radius: 11px; padding: 13px 8px; min-height: 44px;
+        position: relative; isolation: isolate;
+        flex: 1; border: 1.5px solid #ffffff; border-radius: 0; padding: 13px 16px; min-height: 44px;
         font-size: 1.02rem; font-weight: 700; cursor: pointer; font-family: inherit;
         color: #1b1b1e; background: #e8e8ea;
+        display: inline-flex; align-items: center; justify-content: center;
         transition: transform .15s ease, filter .15s ease, background .15s ease, color .15s ease, opacity .15s ease;
       }
+      /* BUTTON 05: the gray layer is a full button-size face over the button
+         face, shifted 5px down-right; only the top-left sliver stays visible
+         and the layer protrudes 5px at the bottom/right. The border is
+         redrawn on top via .btn-frame so it stays above the layer. */
+      .timer-btns button::before {
+        content: ""; position: absolute; inset: -1.5px; z-index: 0;
+        background: var(--btn05-layer);
+        transform: translate(5px, 5px);
+        transition: transform .15s ease-out; pointer-events: none;
+      }
+      .timer-btns button .btn-frame {
+        position: absolute; inset: -1.5px; z-index: 2;
+        border: 1.5px solid #ffffff; pointer-events: none;
+      }
+      .timer-btns button .btn-label { position: relative; z-index: 1; }
+      .timer-btns button:active::before { transform: translate(1px, 1px); }
       .timer-btns button:hover { filter: brightness(1.05); }
       .timer-btns button.primary {
         flex: 2; color: #111;
         background: #ffffff;
+        justify-content: space-between; gap: 1rem; padding-left: 22px;
       }
-      .timer-btns button:active { transform: translateY(1px); }
+      .timer-btns button.primary::after { content: "→"; position: relative; z-index: 1; font-weight: 400; line-height: 1; transition: transform .18s ease; }
+      .timer-btns button.primary:hover::after { transform: translateX(5px); }
       .timer-hint { color: rgba(255, 255, 255, .86); font-size: .8rem; margin: 10px 0 0; text-align: center; }
 
       ul.points { margin: 0; padding: 0; list-style: none; }
@@ -302,16 +359,28 @@
         .seg button { font-size: .86rem; padding: 11px 3px; }
       }
     </style>
+      <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-MKQ4P9QS');</script>
+    <!-- End Google Tag Manager -->
   </head>
   <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MKQ4P9QS"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
 
     <aside class="rail" aria-label="ページ内メニュー">
       <div class="rail-logo">4:6</div>
       <div class="rail-sub">KASUYA METHOD</div>
-      <a href="#builder">レシピを作る <span class="chev">›</span></a>
-      <a href="#recipe">レシピ <span class="chev">›</span></a>
-      <a href="#timer">タイマー <span class="chev">›</span></a>
-      <a href="#points">淹れ方のポイント <span class="chev">›</span></a>
+      <a href="#builder"><span class="btn-label">レシピを作る</span> <span class="chev">›</span><span class="btn-frame" aria-hidden="true"></span></a>
+      <a href="#recipe"><span class="btn-label">レシピ</span> <span class="chev">›</span><span class="btn-frame" aria-hidden="true"></span></a>
+      <a href="#timer"><span class="btn-label">タイマー</span> <span class="chev">›</span><span class="btn-frame" aria-hidden="true"></span></a>
+      <a href="#points"><span class="btn-label">淹れ方のポイント</span> <span class="chev">›</span><span class="btn-frame" aria-hidden="true"></span></a>
       <p class="rail-note">PHILOCOFFEA 公式メソッドに基づく計算機</p>
     </aside>
 
@@ -329,7 +398,7 @@
           <p class="hero-lede">コーヒー粉の量を入力すると、必要なお湯の総量と、各投の湯量・注ぐタイミングがわかります。</p>
           <p class="hero-lede">粉量の15倍のお湯を使い、最初の40％で味わいを、残りの60％で濃度を調整する。あとはレシピに沿って淹れるだけです。</p>
           <div class="hero-cta">
-            <a class="pill pill-white" href="#builder">粉量からレシピを作る</a>
+            <a class="pill pill-white" href="#builder"><span class="btn-label">粉量からレシピを作る</span><span class="btn-frame" aria-hidden="true"></span></a>
           </div>
         </div>
       </div>
@@ -430,8 +499,8 @@
           <div class="next-line" id="nextLine">各投のタイミングで音とバイブでお知らせします</div>
         </div>
         <div class="timer-btns">
-          <button type="button" class="primary" id="btnStart">スタート</button>
-          <button type="button" id="btnReset">リセット</button>
+          <button type="button" class="primary" id="btnStart"><span class="btn-label">スタート</span><span class="btn-frame" aria-hidden="true"></span></button>
+          <button type="button" id="btnReset"><span class="btn-label">リセット</span><span class="btn-frame" aria-hidden="true"></span></button>
         </div>
         <p class="timer-hint">前の湯がほぼ落ちてから次の一投を入れると、粗挽きでも濃さを出しやすくなります。</p>
       </div>
@@ -699,7 +768,7 @@
 
         function setMode(mode) {
           timer.mode = mode;
-          var btn = $("btnStart");
+          var btn = $("btnStart").querySelector(".btn-label");
           if (mode === "running") btn.textContent = "一時停止";
           else if (mode === "paused") btn.textContent = "再開する";
           else if (mode === "done") btn.textContent = "もう一度淹れる";
