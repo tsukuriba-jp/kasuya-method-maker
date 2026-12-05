@@ -71,22 +71,20 @@
         font-size: .86rem; font-weight: 600; letter-spacing: .08em;
         transition: transform .15s;
       }
-      /* BUTTON 05: the gray layer is a full button-size face over the white
-         face, shifted 5px down-right; only the top-left sliver stays white
-         and the layer protrudes 5px at the bottom/right. The border is
-         redrawn on top via .btn-frame so it stays above the layer. */
+      /* BUTTON 05 (no-offset variant): the gray layer sits 2px inside the
+         button face on all sides (no shift, no protrusion), so a 2px white
+         margin shows inside the border. The border is redrawn on top via
+         .btn-frame so it stays above the layer. Outer margins unchanged. */
       .rail a::before {
-        content: ""; position: absolute; inset: -1.5px; z-index: 0;
+        content: ""; position: absolute; inset: 2px; z-index: 0;
         background: var(--btn05-layer);
-        transform: translate(5px, 5px);
-        transition: transform .15s ease-out; pointer-events: none;
+        pointer-events: none;
       }
       .rail a .btn-frame {
         position: absolute; inset: -1.5px; z-index: 2;
         border: 1.5px solid var(--black); pointer-events: none;
       }
       .rail a .btn-label { position: relative; z-index: 1; }
-      .rail a:active::before { transform: translate(1px, 1px); }
       .rail a:hover { transform: translateY(-2px); }
       .rail a .chev { position: relative; z-index: 1; font-weight: 400; color: var(--muted); display: inline-block; transition: transform .18s ease; }
       .rail a:hover .chev { transform: translateX(4px); }
@@ -142,15 +140,14 @@
         cursor: pointer; text-decoration: none; font-family: inherit; line-height: 1.4;
         transition: opacity .15s, transform .12s, background .15s, color .15s;
       }
-      /* BUTTON 05: the gray layer is a full button-size face over the button
-         face, shifted 5px down-right; only the top-left sliver stays white
-         and the layer protrudes 5px at the bottom/right. The border is
-         redrawn on top via .btn-frame so it stays above the layer. */
+      /* BUTTON 05 (no-offset variant): the gray layer sits 2px inside the
+         button face on all sides (no shift, no protrusion), so a 2px white
+         margin shows inside the border. The border is redrawn on top via
+         .btn-frame so it stays above the layer. Outer margins unchanged. */
       .pill::before {
-        content: ""; position: absolute; inset: -1.5px; z-index: 0;
+        content: ""; position: absolute; inset: 2px; z-index: 0;
         background: var(--btn05-layer);
-        transform: translate(5px, 5px);
-        transition: transform .15s ease-out; pointer-events: none;
+        pointer-events: none;
       }
       .pill .btn-frame {
         position: absolute; inset: -1.5px; z-index: 2;
@@ -159,7 +156,6 @@
       .pill .btn-label { position: relative; z-index: 1; }
       .pill::after { content: "→"; position: relative; z-index: 1; font-weight: 400; line-height: 1; transition: transform .18s ease; }
       .pill:hover::after { transform: translateX(5px); }
-      .pill:active::before { transform: translate(1px, 1px); }
       .pill-black { background: var(--black); color: #fff; border: 1.5px solid var(--black); }
       .pill-black:hover { opacity: .85; }
       .pill-white { background: #fff; color: var(--black); border: 1.5px solid var(--black); }
@@ -296,22 +292,20 @@
         display: inline-flex; align-items: center; justify-content: center;
         transition: transform .15s ease, filter .15s ease, background .15s ease, color .15s ease, opacity .15s ease;
       }
-      /* BUTTON 05: the gray layer is a full button-size face over the button
-         face, shifted 5px down-right; only the top-left sliver stays visible
-         and the layer protrudes 5px at the bottom/right. The border is
-         redrawn on top via .btn-frame so it stays above the layer. */
+      /* BUTTON 05 (no-offset variant): the gray layer sits 2px inside the
+         button face on all sides (no shift, no protrusion), so a 2px white
+         margin shows inside the border. The border is redrawn on top via
+         .btn-frame so it stays above the layer. Outer margins unchanged. */
       .timer-btns button::before {
-        content: ""; position: absolute; inset: -1.5px; z-index: 0;
+        content: ""; position: absolute; inset: 2px; z-index: 0;
         background: var(--btn05-layer);
-        transform: translate(5px, 5px);
-        transition: transform .15s ease-out; pointer-events: none;
+        pointer-events: none;
       }
       .timer-btns button .btn-frame {
         position: absolute; inset: -1.5px; z-index: 2;
         border: 1.5px solid #ffffff; pointer-events: none;
       }
       .timer-btns button .btn-label { position: relative; z-index: 1; }
-      .timer-btns button:active::before { transform: translate(1px, 1px); }
       .timer-btns button:hover { filter: brightness(1.05); }
       .timer-btns button.primary {
         flex: 2; color: #111;
@@ -525,7 +519,7 @@
         <p class="foot-src">レシピの出典：<a href="https://philocoffea.com/pages/how-to-brew" target="_blank" rel="noopener">PHILOCOFFEA「美味しいコーヒーの淹れ方 ― 粕谷哲の4:6メソッド」</a></p>
         <p class="foot-copy">粕谷メソッドメーカー — 粕谷哲の4:6メソッド専用レシピ計算機</p>
       </div>
-    <p class="tsukuriba-disclaimer" style="font-size:10px;line-height:1.7;margin:10px 0 0">このツールは、個人で楽しむためのものです。掲載している情報は公式サイトなどをもとに作成していますが、正確性や最新性を保証するものではありません。価格や仕様は、必ず公式サイトでご確認ください。ご利用によって生じたいかなるトラブル・損害についても、当方は一切の責任を負いません。</p><p class="tsukuriba-copyright" style="font-size:10px;margin:4px 0 0">© 2026 つくりば</p></footer>
+    <p class="tsukuriba-disclaimer" style="font-size:10px">このツールは、個人で楽しむためのものです。掲載している情報は公式サイトなどをもとに作成していますが、正確性や最新性を保証するものではありません。価格や仕様は、必ず公式サイトでご確認ください。ご利用によって生じたいかなるトラブル・損害についても、当方は一切の責任を負いません。</p><p class="tsukuriba-copyright" style="font-size:10px">© 2026 つくりば</p></footer>
 
     <script>
       (function () {
