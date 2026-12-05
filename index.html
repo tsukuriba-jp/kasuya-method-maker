@@ -2,20 +2,15 @@
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-MKQ4P9QS');</script>
-    <!-- End Google Tag Manager -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
     <title>粕谷メソッドメーカー</title>
 
     <style>
-      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+      button, a.pill, .rail a { transition: background .15s ease, color .15s ease, border-color .15s ease, transform .15s ease, opacity .15s ease, filter .15s ease, box-shadow .15s ease; }
+      button:focus-visible, a:focus-visible, [role="button"]:focus-visible, select:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
 
       :root {
         --bg: #ffffff;
@@ -64,9 +59,9 @@
         font-size: 3rem; font-weight: 700; letter-spacing: -.02em; line-height: 1;
         text-align: center; color: var(--black);
       }
-      .rail-sub { text-align: center; font-size: .72rem; letter-spacing: .34em; color: var(--muted); margin: 6px 0 26px; font-weight: 600; }
+      .rail-sub { text-align: center; font-size: .75rem; letter-spacing: .34em; color: var(--muted); margin: 6px 0 26px; font-weight: 600; }
       .rail a {
-        display: flex; align-items: center; justify-content: space-between;
+        display: flex; align-items: center; justify-content: space-between; min-height: 44px;
         background: #fff; border: 1px solid var(--line); border-radius: 8px;
         padding: 13px 16px; margin-bottom: 14px;
         color: var(--ink); text-decoration: none;
@@ -76,7 +71,7 @@
       }
       .rail a:hover { transform: translateY(-2px); }
       .rail a .chev { font-weight: 400; color: var(--muted); }
-      .rail-note { font-size: .72rem; color: var(--muted); text-align: center; margin-top: 4px; }
+      .rail-note { font-size: .75rem; color: var(--muted); text-align: center; margin-top: 4px; }
 
       .wrap { max-width: 620px; margin: 0 auto; padding: 0 22px 0; }
       @media (min-width: 1150px) {
@@ -122,7 +117,7 @@
       .hero-lede strong { font-weight: 700; }
       .hero-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 14px; }
       .pill {
-        display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+        display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 44px;
         border-radius: 0; padding: 14px 34px; font-size: .95rem; font-weight: 700;
         cursor: pointer; text-decoration: none; font-family: inherit; line-height: 1.4;
         transition: opacity .15s, transform .12s, background .15s, color .15s;
@@ -136,18 +131,21 @@
 
       .tabnav { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 14px; }
       .tabnav a {
-        font-family: "Helvetica Neue", "Hiragino Sans", sans-serif;
-        font-size: .8rem; font-weight: 700; letter-spacing: .1em; color: var(--black);
+        font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+        display: inline-flex; align-items: center; min-height: 44px;
+        font-size: .85rem; font-weight: 700; letter-spacing: .04em; color: var(--black);
         text-decoration: none; padding-bottom: 5px; border-bottom: 2px solid var(--black);
+        transition: background .15s ease, color .15s ease, opacity .15s ease;
       }
       @media (min-width: 1150px) { .tabnav { display: none; } }
 
       section.blk { margin-top: 30px; scroll-margin-top: 18px; }
       .sec-title {
-        font-family: "Helvetica Neue", "Hiragino Sans", sans-serif;
-        font-size: clamp(2rem, 8vw, 2.9rem); font-weight: 600; letter-spacing: .01em;
-        line-height: 1.1; margin: 0 0 12px; color: var(--black); text-transform: uppercase;
+        font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", sans-serif;
+        font-size: clamp(1.7rem, 6.5vw, 2.3rem); font-weight: 700; letter-spacing: .02em;
+        line-height: 1.25; margin: 0 0 12px; color: var(--black);
       }
+      .sec-title .en { display: block; font-family: "Helvetica Neue", "Hiragino Sans", sans-serif; font-size: .75rem; font-weight: 700; letter-spacing: .18em; color: var(--muted); margin-top: 4px; text-transform: uppercase; }
 
       .dose-row { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
       .dose-field { display: flex; align-items: baseline; gap: 6px; }
@@ -160,12 +158,13 @@
       }
       .dose-field input:focus { outline: none; border-bottom-color: var(--muted); }
       .dose-unit { font-size: 1.3rem; font-weight: 700; }
-      input[type="range"] { width: 100%; margin: 6px 0 0; accent-color: var(--black); min-height: 2.25rem; }
+      input[type="range"] { width: 100%; margin: 6px 0 0; accent-color: var(--black); min-height: 2.75rem; }
       .presets { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
       .presets button {
-        border: 1px solid var(--black); background: #fff; color: var(--black);
-        border-radius: 0; padding: 6px 18px; font-size: .92rem; font-weight: 700; cursor: pointer;
-        font-family: inherit; transition: background .15s, color .15s, transform .12s;
+        border: 1px solid var(--black); background: #fff; color: var(--black); min-height: 44px;
+        display: inline-flex; align-items: center; justify-content: center;
+        border-radius: 0; padding: 10px 18px; font-size: .92rem; font-weight: 700; cursor: pointer;
+        font-family: inherit; transition: background .15s ease, color .15s ease, transform .15s ease, opacity .15s ease;
       }
       .presets button:hover { transform: translateY(-2px); }
       .presets button:active { transform: translateY(1px); }
@@ -175,19 +174,19 @@
       .opt-label { font-weight: 700; font-size: .95rem; margin-bottom: 6px; }
       .seg { display: flex; gap: 10px; }
       .seg button {
-        flex: 1; border: 1px solid var(--line); background: #fff;
+        flex: 1; border: 1px solid var(--line); background: #fff; min-height: 44px;
         color: var(--ink); border-radius: 0; padding: 11px 6px;
         font-size: .95rem; font-weight: 700; cursor: pointer; line-height: 1.4; font-family: inherit;
-        transition: background .15s, color .15s, transform .12s;
+        transition: background .15s ease, color .15s ease, transform .15s ease, opacity .15s ease;
       }
-      .seg button small { display: block; font-size: .72rem; color: var(--muted); font-weight: 400; margin-top: 2px; }
+      .seg button small { display: block; font-size: .75rem; color: var(--muted); font-weight: 400; margin-top: 2px; }
       .seg button:hover { transform: translateY(-2px); }
       .seg button:active { transform: translateY(1px); }
       .seg button[aria-pressed="true"] { background: var(--black); color: #fff; }
       .seg button[aria-pressed="true"] small { color: inherit; opacity: .75; }
 
       .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 22px; }
-      .stat .k { font-size: .74rem; color: var(--muted); font-weight: 700; letter-spacing: .06em; }
+      .stat .k { font-size: .75rem; color: var(--muted); font-weight: 700; letter-spacing: .06em; }
       .stat .v { font-size: 1.65rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.3; color: var(--black); }
       .stat .v small { font-size: .8rem; font-weight: 700; }
       .stat .v.jp { font-size: .95rem; font-weight: 700; padding-top: .55em; line-height: 1.5; }
@@ -197,7 +196,7 @@
       .splitbar .s60 { background: var(--soft-2); color: var(--ink); }
       .splitbar > div { display: flex; flex-direction: column; justify-content: center; padding: 0 14px; min-width: 0; }
       .splitbar .t { font-weight: 700; font-size: .85rem; white-space: nowrap; }
-      .splitbar .g { font-size: .75rem; opacity: .8; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .splitbar .g { font-size: .75rem; opacity: .85; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
       ol.steps { list-style: none; margin: 10px 0 0; padding: 0; }
       ol.steps li {
@@ -223,7 +222,7 @@
       ol.steps li.now { background: var(--soft); }
       ol.steps li.now .time { background: var(--black); color: #fff; }
       ol.steps li.done { opacity: .42; }
-      .phase-tag { font-size: .7rem; font-weight: 700; color: var(--muted); letter-spacing: .05em; }
+      .phase-tag { font-size: .75rem; font-weight: 700; color: var(--muted); letter-spacing: .05em; }
 
       .timer-band {
         background: #000; color: #fff;
@@ -236,27 +235,27 @@
       }
 
       .timer-digital { text-align: center; }
-      .dial-step { font-size: .62rem; font-weight: 700; letter-spacing: .22em; color: rgba(255, 255, 255, .55); margin-bottom: 4px; }
+      .dial-step { font-size: .75rem; font-weight: 700; letter-spacing: .22em; color: rgba(255, 255, 255, .88); margin-bottom: 4px; }
       .timer-clock {
         font-weight: 700; font-size: 4.4rem; line-height: 1.1; color: #fff;
         font-variant-numeric: tabular-nums; letter-spacing: .03em;
         font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
       }
       .dial-sub {
-        margin-top: 5px; font-size: .72rem; font-weight: 700; letter-spacing: .08em;
-        color: rgba(255, 255, 255, .88); font-variant-numeric: tabular-nums;
+        margin-top: 5px; font-size: .75rem; font-weight: 700; letter-spacing: .08em;
+        color: rgba(255, 255, 255, .92); font-variant-numeric: tabular-nums;
         font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
       }
       .timer-status { text-align: center; min-height: 3.6em; margin-top: 12px; }
       .timer-status .now-line { font-weight: 700; font-size: 1.05rem; }
-      .timer-status .next-line { color: rgba(255, 255, 255, .62); font-size: .92rem; }
+      .timer-status .next-line { color: rgba(255, 255, 255, .86); font-size: .92rem; }
 
       .timer-btns { display: flex; gap: 10px; margin-top: 2px; }
       .timer-btns button {
-        flex: 1; border: none; border-radius: 11px; padding: 13px 8px;
+        flex: 1; border: none; border-radius: 11px; padding: 13px 8px; min-height: 44px;
         font-size: 1.02rem; font-weight: 700; cursor: pointer; font-family: inherit;
         color: #1b1b1e; background: #e8e8ea;
-        transition: transform .08s, filter .15s;
+        transition: transform .15s ease, filter .15s ease, background .15s ease, color .15s ease, opacity .15s ease;
       }
       .timer-btns button:hover { filter: brightness(1.05); }
       .timer-btns button.primary {
@@ -264,19 +263,18 @@
         background: #ffffff;
       }
       .timer-btns button:active { transform: translateY(1px); }
-      .timer-hint { color: rgba(255, 255, 255, .62); font-size: .8rem; margin: 10px 0 0; text-align: center; }
+      .timer-hint { color: rgba(255, 255, 255, .86); font-size: .8rem; margin: 10px 0 0; text-align: center; }
 
-      ul.points { margin: 0; padding: 0; list-style: none; counter-reset: pt; }
+      ul.points { margin: 0; padding: 0; list-style: none; }
       ul.points li {
-        counter-increment: pt; position: relative; padding: 8px 0 8px 52px;
+        position: relative; padding: 8px 0 8px 22px;
         border-top: 1px solid var(--line); font-size: .95rem;
       }
       ul.points li:last-child { border-bottom: 1px solid var(--line); }
       ul.points li::before {
-        content: counter(pt, decimal-leading-zero);
-        position: absolute; left: 0; top: 9px;
-        font-family: "Helvetica Neue", "Hiragino Sans", sans-serif;
-        font-weight: 700; font-size: 1.05rem; color: var(--black);
+        content: "";
+        position: absolute; left: 2px; top: 1.05em;
+        width: 7px; height: 7px; border-radius: 50%; background: var(--black);
       }
 
       footer {
@@ -287,9 +285,9 @@
       @media (min-width: 1150px) {
         .foot-inner { margin-left: max(24px, calc(50vw - 500px)); margin-right: auto; }
       }
-      .foot-src { margin: 0; font-size: .8rem; color: rgba(255, 255, 255, .75); line-height: 1.7; }
+      .foot-src { margin: 0; font-size: .8rem; color: rgba(255, 255, 255, .86); line-height: 1.7; }
       .foot-src a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
-      .foot-copy { margin: 12px 0 0; font-size: .72rem; color: rgba(255, 255, 255, .55); text-align: center; }
+      .foot-copy { margin: 12px 0 0; font-size: .75rem; color: rgba(255, 255, 255, .78); text-align: center; }
 
       @media (max-width: 420px) {
         .hero-photo { min-height: 270px; background-position: center, 50% 32%; }
@@ -299,25 +297,21 @@
         .summary { grid-template-columns: repeat(2, 1fr); }
         .splitbar > div { padding: 0 9px; }
         .splitbar .t { font-size: .76rem; }
-        .splitbar .g { font-size: .7rem; }
+        .splitbar .g { font-size: .75rem; }
         .seg { gap: 7px; }
         .seg button { font-size: .86rem; padding: 11px 3px; }
       }
     </style>
   </head>
   <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MKQ4P9QS"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
 
     <aside class="rail" aria-label="ページ内メニュー">
       <div class="rail-logo">4:6</div>
       <div class="rail-sub">KASUYA METHOD</div>
-      <a href="#builder">RECIPE BUILDER <span class="chev">›</span></a>
-      <a href="#recipe">RECIPE <span class="chev">›</span></a>
-      <a href="#timer">TIMER <span class="chev">›</span></a>
-      <a href="#points">POINTS <span class="chev">›</span></a>
+      <a href="#builder">レシピを作る <span class="chev">›</span></a>
+      <a href="#recipe">レシピ <span class="chev">›</span></a>
+      <a href="#timer">タイマー <span class="chev">›</span></a>
+      <a href="#points">淹れ方のポイント <span class="chev">›</span></a>
       <p class="rail-note">PHILOCOFFEA 公式メソッドに基づく計算機</p>
     </aside>
 
@@ -335,7 +329,7 @@
           <p class="hero-lede">コーヒー粉の量を入力すると、必要なお湯の総量と、各投の湯量・注ぐタイミングがわかります。</p>
           <p class="hero-lede">粉量の15倍のお湯を使い、最初の40％で味わいを、残りの60％で濃度を調整する。あとはレシピに沿って淹れるだけです。</p>
           <div class="hero-cta">
-            <a class="pill pill-white" href="#builder">レシピを作る</a>
+            <a class="pill pill-white" href="#builder">粉量からレシピを作る</a>
           </div>
         </div>
       </div>
@@ -343,14 +337,14 @@
 
     <div class="wrap">
       <nav class="tabnav" aria-label="ページ内メニュー">
-        <a href="#builder">RECIPE BUILDER</a>
-        <a href="#recipe">RECIPE</a>
-        <a href="#timer">TIMER</a>
-        <a href="#points">POINTS</a>
+        <a href="#builder">レシピを作る</a>
+        <a href="#recipe">レシピ</a>
+        <a href="#timer">タイマー</a>
+        <a href="#points">淹れ方のポイント</a>
       </nav>
 
       <section class="blk enter d1" id="builder" aria-label="粉量と調整">
-        <h2 class="sec-title">Recipe Builder</h2>
+        <h2 class="sec-title">レシピを作る<span class="en">Recipe Builder</span></h2>
         <div class="dose-row">
           <div class="dose-field">
             <input id="dose" type="number" inputmode="decimal" min="5" max="60" step="1" value="20" aria-label="コーヒー粉の量（グラム）" />
@@ -395,7 +389,7 @@
       </section>
 
       <section class="blk enter d2" id="recipe" aria-label="レシピ">
-        <h2 class="sec-title">Recipe</h2>
+        <h2 class="sec-title">レシピ<span class="en">Recipe</span></h2>
         <div class="summary">
           <div class="stat"><div class="k">総湯量</div><div class="v"><span id="sumTotal">300</span><small> g</small></div></div>
           <div class="stat"><div class="k">湯温の目安</div><div class="v"><span id="sumTemp">88</span><small> ℃前後</small></div></div>
@@ -420,7 +414,7 @@
       </section>
 
       <section class="blk enter d3" id="timer" aria-label="抽出タイマー">
-        <h2 class="sec-title">Timer</h2>
+        <h2 class="sec-title">タイマー<span class="en">Timer</span></h2>
       </section>
     </div>
 
@@ -445,7 +439,7 @@
 
     <div class="wrap">
       <section class="blk enter d4" id="points" aria-label="淹れ方のポイント">
-        <h2 class="sec-title">Points</h2>
+        <h2 class="sec-title">淹れ方のポイント<span class="en">Points</span></h2>
         <ul class="points">
           <li>挽き目は<strong>中粗挽き〜粗挽き</strong>が基本。しっかりした味にしたいときは細めに、軽く仕上げたいときは粗めに挽くのが目安です。</li>
           <li>お湯は沸かしたてを避け、焙煎度に合わせた湯温に。使う水は、硬度50以下の軟水を浄水したものが向いています。</li>
